@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+ <title>Portofolio Siswa RPL</title>
+  <style>
+    
+   
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage">
+    <div class="login-box">
+      <div id="loginForm">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username"/>
+        <input type="password" id="password" placeholder="Password"/>
+        <button onclick="login()">Masuk</button>
+        <p><a href="#" onclick="showRegister()">Belum punya akun? Daftar</a></p>
+      </div>
+      <div id="registerForm" style="display: none;">
+        <h2>Register</h2>
+        <input type="text" id="regUsername" placeholder="Username"/>
+        <input type="password" id="regPassword" placeholder="Password"/>
+        <input type="password" id="regConfirm" placeholder="fero"/>
+        <button onclick="register()">Daftar</button>
+        <p><a href="#" onclick="showLogin()">Sudah punya akun? Masuk</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portofolio Page -->
+  <div id="portfolioPage">
+    <header>
+      <h1>Portofolio Siswa RPL</h1>
+      <p>Nama: Fero Safa Wahyudi | Kelas X RPL | SMKN 20 JAKARTA</p>
+    </header>
+
+    <nav>
+      <button onclick="showSection('pribadi')">Data Pribadi</button>
+      <button onclick="showSection('tugas')">Tugas-Tugas</button>
+      <button onclick="showSection('project')">Proyek</button>
+      <button onclick="showSection('lainnya')">Lainnya</button>
+    </nav>
+
+    <section id="pribadi" class="content active">
+      <div class="card">
+        <h2>Data Pribadi</h2>
+        <p><strong>Nama:</strong> FERO SAFA WAHYUDI</p>
+        <p><strong>Asal Sekolah:</strong> SMKN 20 JAKARTA</p>
+        <p><strong>Kelas:</strong>X RPL</p>
+      </div>
+    </section>
+
+    <section id="tugas" class="content">
+      <div class="card">
+        <h2>Tugas-Tugas</h2>
+        <ul>
+          <li>Tugas 1: Website HTML Sederhana</li>
+          <li>Tugas 2: Formulir Pendaftaran dengan CSS</li>
+          <li>Tugas 3: Validasi Form dengan JavaScript</li>
+          <li>Tugas 4: Kalkulator Sederhana</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="project" class="content">
+      <div class="card">
+        <h2>Proyek</h2>
+        <ul>
+          <li>Project 1: Aplikasi Nilai Siswa (HTML + JS)</li>
+          <li>Project 2: Website Profil Sekolah</li>
+          <li>Project 3: Todo List App</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="lainnya" class="content">
+      <div class="card">
+        <h2>Lainnya</h2>
+        <p>Hobi: Coding, Desain, Bermain Game</p>
+        <p>Bahasa Pemrograman: HTML, CSS, JavaScript, Python (Dasar)</p>
+        <p>Cita-cita: Fullstack Developer</p>
+      </div>
+    </section>
+  </div>
+<script>
+  // Fungsi untuk mendapatkan users dari localStorage
+    function getUsers() {
+      const users = localStorage.getItem('portfolioUsers');
+      return users ? JSON.parse(users) : [];
+    }
+
+    // Fungsi untuk menyimpan users ke localStorage
+    function saveUsers(users) {
+      localStorage.setItem('portfolioUsers', JSON.stringify(users));
+    }
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      const users = getUsers();
+      const user = users.find(u => u.username === username && u.password === password);
+
+      // Username dan password default
+      const validUsername = "fero safa wahyudi";
+      const validPassword = "muso101600";
+
+      if (user || (username === validUsername && password === validPassword)) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("portfolioPage").style.display = "block";
+      } else {
+        alert("Username atau password salah!");
+      }
+    }
+
+    function showRegister() {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("registerForm").style.display = "block";
+    }
+
+    function showLogin() {
+      document.getElementById("registerForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+    }
+
+    function register() {
+      const username = document.getElementById("regUsername").value;
+      const password = document.getElementById("regPassword").value;
+      const confirm = document.getElementById("regConfirm").value;
+
+      if (password !== confirm) {
+        alert("Password dan konfirmasi password tidak cocok!");
+        return;
+      }
+
+      const users = getUsers();
+      const existingUser = users.find(u => u.username === username);
+
+      if (existingUser) {
+        alert("Username sudah ada!");
+        return;
+      }
+
+      users.push({ username, password });
+      saveUsers(users);
+      alert("Registrasi berhasil! Silakan login.");
+      showLogin();
+    }
+
+    function showSection(id) {
+      const sections = document.querySelectorAll('.content');
+      sections.forEach(sec => sec.classList.remove('active'));
+
+      const activeSection = document.getElementById(id);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+    }
+</script>
+</body>
+</html>
